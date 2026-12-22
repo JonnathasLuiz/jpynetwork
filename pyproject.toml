@@ -8,15 +8,16 @@ version = "0.1.0"
 description = "Engine de Geopolítica e Governança - Core Module"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "jpybase @ git+ssh://git@github.com/JonnathasLuiz/jpybase.git@main",
+    "timetiker @ git+ssh://git@github.com/JonnathasLuiz/timeticker.git@main",
+]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0.0",
     "fastapi>=0.100.0",
     "uvicorn>=0.20.0",
-    "jpybase @ git+ssh://git@github.com/JonnathasLuiz/jpybase.git@main",
-    "timetiker @ git+ssh://git@github.com/JonnathasLuiz/timeticker.git@main",
     "httpx2>=2.0.0"
 ]
 

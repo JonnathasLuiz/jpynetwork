@@ -12,7 +12,8 @@ from typing import AsyncIterator
 
 from fastapi import FastAPI
 
-from jpybase.container import AppContainer
+from jpybase import AppContainer
+
 from jpynetwork.provider import (
     NetworkServiceProvider,
     TickEngine,
@@ -29,7 +30,10 @@ from jpynetwork.isometric_runtime import (
 )
 
 container = AppContainer()
-container.register_provider(NetworkServiceProvider(env_path=".env"))
+
+networkProvider = NetworkServiceProvider(env_path=".env")
+
+container.register_provider(provider=networkProvider)
 container.boot_providers()
 
 tick_engine: TickEngine = container.resolve("TickEngine")

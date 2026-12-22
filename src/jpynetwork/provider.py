@@ -8,19 +8,13 @@ módulos de domínio/aplicação no AppContainer.
 """
 from __future__ import annotations
 
+from ast import Dict
 from typing import Any
 
-from jpybase import (
-    AppContainer,
-    Entity,
-    EventDispatcher,
-    EventListener,
-    ServiceNotFoundError,
-    ServiceProvider,
-    TransactionBatchManager,
-    TransactionError,
-    ValueObject,
-)
+
+from jpybase import AppContainer
+
+from jpynetwork.protocol import ServiceProviderProtocol
 
 from jpynetwork.config import NetworkConfig
 from jpynetwork.engine import IntentDispatcherRegistry, TickEngine
@@ -31,7 +25,7 @@ from jpynetwork.protocol import (
     ClientViewport,
     IntentAction,
     ServerMessageType,
-    StateDelta,
+    StateDelta
 )
 from jpynetwork.router import (
     configure_fastapi_sd_sync,
@@ -46,7 +40,7 @@ def _resolve_optional(container: AppContainer, *keys: str) -> Any:
     return None
 
 
-class NetworkServiceProvider(ServiceProvider):
+class NetworkServiceProvider(ServiceProviderProtocol):
     """
     Registra exclusivamente os serviços de infraestrutura de rede no AppContainer,
     sem instanciar entidades ou mundos de domínio.
@@ -54,6 +48,7 @@ class NetworkServiceProvider(ServiceProvider):
 
     def __init__(self, env_path: str = ".env") -> None:
         self.env_path = env_path
+
 
     def register(self, container: AppContainer) -> None:
         config = NetworkConfig.from_env(self.env_path)

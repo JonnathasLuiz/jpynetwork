@@ -10,7 +10,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from jpybase.container import AppContainer
+from jpybase import AppContainer
 from jpynetwork.config import NetworkConfig
 from jpynetwork.engine import IntentDispatcherRegistry, TickEngine
 from jpynetwork.hub import SDSyncHub
